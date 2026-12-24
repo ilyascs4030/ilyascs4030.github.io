@@ -102,6 +102,8 @@
   .topnav a:hover::before{transform:scale(1);opacity:1}
   .topnav a::after{content:"";position:absolute;left:50%;bottom:.35rem;width:5px;height:5px;border-radius:50%;background:#fff;transform:translateX(-50%) scale(0);transition:transform .35s var(--ease)}
   .topnav a:hover::after{transform:translateX(-50%) scale(1)}
+  .topnav a.cv-btn{align-self:center;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.45rem 1.05rem;margin-left:.2rem;min-height:0;white-space:nowrap}
+  .topnav a.cv-btn::after{display:none}
 
   /* ---------- floating menu button + overlay ---------- */
   .menu-btn{position:fixed;top:1.4rem;right:var(--pad);z-index:90;width:4.4rem;height:4.4rem;border-radius:50%;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transform:scale(0);transition:transform .55s var(--ease),background .3s,box-shadow .3s;box-shadow:0 10px 30px rgba(0,0,0,.18)}
@@ -360,7 +362,11 @@
     .preview{display:none}
   }
   @media (max-width:640px){
-    .topnav a{padding:.8rem .55rem;font-size:.9rem}
+    .topbar{padding-left:1rem;padding-right:1rem}
+    .brand{font-size:.8rem;max-width:4.8rem;line-height:1.25}
+    .topnav{gap:0}
+    .topnav a{padding:.7rem .3rem;font-size:.8rem}
+    .topnav a.cv-btn{padding:.35rem .55rem;margin-left:.05rem}
     .hero-mid{flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-top:6rem;gap:1.4rem}
     .located{order:2;font-size:.88rem;padding:.7rem 1.2rem .7rem var(--pad)}
     .globe{width:2.6rem;height:2.6rem}
@@ -443,6 +449,7 @@
     <nav class="topnav">
       <a href="#research">Research</a>
       <a href="#about">About</a>
+      <a class="cv-btn" href="assets/Muhammad_Ilyas_CV.pdf" download>CV ↓</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
