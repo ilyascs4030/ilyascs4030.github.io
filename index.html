@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Muhammad Ilyas — Inventory Executive & Smart Supply Chain researcher, updated December 2026. Manages RDX Sports inventory on Amazon, eBay and Walmart. Seven working papers, live tools including Supply Chain Agent and Landed, and a CSC research-master's direction in AI + supply chain." />
+<link rel="icon" href="data:," />
+<title>Muhammad Ilyas — Inventory Executive &amp; SCM Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    /* Original palette — studio grey, ink black, one blue accent */
+    --grey:#8f959c;
+    --grey-deep:#5d646d;
+    --ink:#101216;
+    --ink-soft:#3d4148;
+    --paper:#ffffff;
+    --off:#f4f5f6;
+    --blue:#455ce9;          /* the original accent — buttons, links, highlights */
+    --blue-dark:#3546c8;
+    --carbon:#0b0c0e;
+    --line:rgba(16,18,22,.16);
+    --line-light:rgba(255,255,255,.22);
+    --muted:#83878d;
+    --pad:clamp(1.25rem,4.5vw,4rem);
+    --font:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --ease-io:cubic-bezier(.76,0,.24,1);
+    --shadow-lg:0 24px 60px rgba(16,18,22,.16);
+  }
+  html{scroll-behavior:smooth;scroll-padding-top:1rem}
+  html,body{overflow-x:clip}
+  html{background:var(--paper)}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2,h3,p,ul,figure{margin:0;padding:0}
+  ul{list-style:none}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font-family:inherit;background:none;border:0;cursor:pointer;color:inherit}
+  ::selection{background:var(--blue);color:#fff}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#eceef0}
+  ::-webkit-scrollbar-thumb{background:#c2c6cb;border-radius:99px;border:2px solid #eceef0}
+  ::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+  /* ---------- page load curtain + progress ---------- */
+  .page-curtain{position:fixed;inset:0;z-index:200;background:var(--carbon);display:flex;align-items:center;justify-content:center;color:#fff;pointer-events:none;animation:curtainLift 1s var(--ease-io) .55s forwards}
+  .page-curtain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--blue)}
+  .page-curtain span{font-family:var(--mono);font-size:clamp(.85rem,2vw,1.05rem);font-weight:500;letter-spacing:.04em;opacity:0;animation:curtainText .7s var(--ease) .05s forwards;text-align:center;padding:0 1rem}
+  .page-curtain span i{font-style:normal;color:#9db1ff}
+  .page-curtain span b{font-weight:600;color:#fff}
+  @keyframes curtainText{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes curtainLift{to{transform:translateY(-101%);visibility:hidden}}
+  .scroll-progress{position:fixed;top:0;left:0;height:3px;background:var(--blue);width:0%;z-index:120;transition:width .08s linear}
+  /* scroll-triggered section backgrounds — one fixed layer behind the page
+     cross-fades to each section's colour as that section reaches mid-screen;
+     grey/blue tints from the existing palette, ink text stays readable */
+  .page-bg{position:fixed;inset:0;z-index:-1;background:#ffffff;transition:background-color 1s var(--ease);pointer-events:none}
+
+  /* ---------- reveal on scroll — reversible: every block starts hidden (JS on),
+     animates in when scrolling brings it into view, reverses back out when it
+     leaves the viewport, and replays the same transition on every return. ---------- */
+  .rv{transition:opacity .85s var(--ease),transform .9s var(--ease),filter .85s var(--ease)}
+  .js .rv{opacity:0;transform:translateY(46px);filter:blur(6px)}
+  .js .rv-left{transform:translateX(calc(var(--pad) * -.8))}
+  .js .rv-right{transform:translateX(calc(var(--pad) * .8))}
+  .js .rv-zoom{transform:scale(.93) translateY(22px)}
+  .js .rv.in{opacity:1;transform:none;filter:blur(0)}
+  .rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}.rv-d4{transition-delay:.4s}
+  .rv.done{transition-delay:0s}
+  /* staggered children — list items, pills and chips cascade in one by one on scroll */
+  .js [data-stagger]>*{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .75s var(--ease)}
+  .js [data-stagger].in>*{opacity:1;transform:none}
+  [data-stagger].in>*:nth-child(2){transition-delay:.07s}
+  [data-stagger].in>*:nth-child(3){transition-delay:.14s}
+  [data-stagger].in>*:nth-child(4){transition-delay:.21s}
+  [data-stagger].in>*:nth-child(5){transition-delay:.28s}
+  [data-stagger].in>*:nth-child(6){transition-delay:.35s}
+  [data-stagger].in>*:nth-child(7){transition-delay:.42s}
+  [data-stagger].in>*:nth-child(8){transition-delay:.49s}
+  [data-stagger].done>*{transition-delay:0s}
+  /* word reveal for headline (JS-built spans only) — plays when its block scrolls in */
+  .word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+  .word>span{display:inline-block;transition:transform .85s var(--ease)}
+  .js .word>span{transform:translateY(110%)}
+  .in .word>span,.word.in>span{transform:none !important}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:absolute;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:1.4rem var(--pad);color:#fff;animation:barIn .9s var(--ease) .85s both}
+  @keyframes barIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+  .brand{font-size:.95rem;font-weight:500;letter-spacing:-.01em;min-height:2.75rem;display:flex;align-items:center;transition:opacity .3s}
+  .brand:hover{opacity:.75}
+  .topnav{display:flex;gap:.4rem}
+  .topnav a{position:relative;font-size:.95rem;font-weight:500;padding:.8rem .9rem;min-height:2.75rem;display:flex;align-items:center;overflow:hidden}
+  .topnav a::before{content:"";position:absolute;inset:.45rem .2rem;background:rgba(255,255,255,.14);border-radius:999px;transform:scale(.6);opacity:0;transition:all .35s var(--ease)}
+  .topnav a:hover::before{transform:scale(1);opacity:1}
+  .topnav a::after{content:"";position:absolute;left:50%;bottom:.35rem;width:5px;height:5px;border-radius:50%;background:#fff;transform:translateX(-50%) scale(0);transition:transform .35s var(--ease)}
+  .topnav a:hover::after{transform:translateX(-50%) scale(1)}
+
+  /* ---------- floating menu button + overlay ---------- */
+  .menu-btn{position:fixed;top:1.4rem;right:var(--pad);z-index:90;width:4.4rem;height:4.4rem;border-radius:50%;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transform:scale(0);transition:transform .55s var(--ease),background .3s,box-shadow .3s;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .menu-btn.show{transform:scale(1)}
+  .menu-btn:hover{background:var(--blue);transform:scale(1.06);box-shadow:0 16px 36px rgba(69,92,233,.35)}
+  .menu-btn span{display:block;width:1.35rem;height:2px;background:#fff;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .3s}
+  .menu-btn.open span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
+  .menu-overlay{position:fixed;inset:0;z-index:80;background:var(--ink);color:#fff;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s cubic-bezier(.76,0,.24,1),visibility 0s .7s}
+  .menu-overlay.open{clip-path:inset(0 0 0% 0);visibility:visible;transition:clip-path .7s cubic-bezier(.76,0,.24,1)}
+  .menu-inner{height:100%;display:flex;flex-direction:column;justify-content:center;padding:6rem var(--pad) 3rem;max-width:80rem;margin:0 auto}
+  .menu-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.6rem}
+  .menu-links a{display:flex;align-items:baseline;gap:1.1rem;font-size:clamp(2.4rem,7vw,4.2rem);font-weight:500;letter-spacing:-.03em;line-height:1.16;padding:.35rem 0;opacity:0;transform:translateY(30px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1),color .3s}
+  .menu-overlay.open .menu-links a{opacity:1;transform:none}
+  .menu-links a small{font-size:.8rem;color:var(--muted);letter-spacing:.1em}
+  .menu-links a:hover{color:#a9baff}
+  .menu-foot{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line-light);display:flex;flex-wrap:wrap;gap:1rem 2.4rem;font-size:.95rem}
+  .menu-foot a{padding:.6rem 0;min-height:2.75rem;display:inline-flex;align-items:center;opacity:.85}
+  .menu-foot a:hover{opacity:1}
+
+  /* ---------- hero — studio grey backdrop with the transparent PNG cutout
+     (assets/muhammad-ilyas.webp) standing on it; only the suit's cut edges at
+     the sides/bottom are feathered so they melt into the grey instead of
+     ending in a hard crop. The About/footer keep the original portrait. ---------- */
+  .hero{position:relative;background:#555557;background:radial-gradient(ellipse 90% 75% at 50% 42%,#636365 0%,#58585a 55%,#48484a 100%);color:#fff;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+  .hero-photo{position:absolute;left:46%;bottom:0;transform:translateX(-50%);height:min(94%,880px);z-index:1;pointer-events:none}
+  .hero-photo img{height:100%;width:auto;max-width:none;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to bottom,#000 0,#000 88%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
+    mask-composite:intersect;
+    animation:heroIn 1.4s cubic-bezier(.22,1,.36,1) both .15s}
+  @keyframes heroIn{from{opacity:0;transform:translateY(40px) scale(1.03)}to{opacity:1;transform:none}}
+  .hero-mid{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:space-between;padding:7rem var(--pad) 0;gap:2rem}
+  .located{display:flex;align-items:center;gap:1.1rem;background:var(--ink);color:#fff;border-radius:0 999px 999px 0;padding:.85rem 1.6rem .85rem var(--pad);margin-left:calc(var(--pad) * -1);font-size:.95rem;line-height:1.35;font-weight:500;animation:slideL 1s cubic-bezier(.22,1,.36,1) both .5s}
+  @keyframes slideL{from{transform:translateX(-110%)}to{transform:none}}
+  .globe{width:3.1rem;height:3.1rem;flex:none;border-radius:50%;background:var(--grey-deep);display:flex;align-items:center;justify-content:center}
+  .globe svg{width:1.7rem;height:1.7rem;animation:spin 9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* column is as wide as the intro paragraph's first line — "Managing RDX
+     Sports inventory on Amazon, eBay & Walmart —" — so that phrase sits on
+     line one and every following line wraps to the same length */
+  .hero-role{width:min(29rem,46vw);container-type:inline-size;margin-top:1.5rem;animation:fadeUp 1s cubic-bezier(.22,1,.36,1) both .65s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  .hero-role .arrow{width:2rem;height:2rem;margin-bottom:1.6rem}
+  .hero-role h2{font-size:clamp(1.7rem,3.4vw,2.8rem);font-weight:500;letter-spacing:-.025em;line-height:1.14}
+  /* "Inventory Executive" always stays on one line */
+  .hero-role h2 .line:first-child>span{white-space:nowrap}
+  /* font scales with the column (cqw) so the first line always fits the
+     full "Amazon, eBay & Walmart" phrase, capped at the usual 1rem */
+  .hero-role p{margin-top:1rem;font-size:1rem;font-size:min(1rem,3.42cqw);line-height:1.55;color:rgba(255,255,255,.85)}
+  .marquee{position:relative;z-index:3;overflow:hidden;padding-bottom:1.2rem;pointer-events:none}
+  .marquee-track{display:flex;width:max-content;will-change:transform}
+  .marquee-track span{font-size:clamp(5rem,12vw,12.5rem);font-weight:600;letter-spacing:-.035em;line-height:.95;white-space:nowrap;padding-right:.35em}
+  .marquee-track span i{font-style:normal;color:#fff}
+
+  /* ---------- identity strip — the two halves of the story ---------- */
+  .identity{padding:clamp(3.2rem,7vw,5.5rem) var(--pad) 0;max-width:110rem;margin:0 auto;overflow-x:clip}
+  .identity-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:1.1rem;align-items:stretch}
+  .id-card{border-radius:1.1rem;padding:clamp(1.5rem,3vw,2.3rem);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .identity-grid .id-card:hover{transform:translateY(-7px)}
+  .id-card.cs{background:linear-gradient(rgba(9,10,13,.84),rgba(9,10,13,.90)),url("assets/cs-bg.jpg") center/cover no-repeat var(--ink);box-shadow:0 20px 44px rgba(16,18,22,.22)}
+  .id-card.cs:hover{box-shadow:0 30px 58px rgba(16,18,22,.32),0 0 0 1px rgba(69,92,233,.45),0 0 46px rgba(69,92,233,.30)}
+  .id-card.rdx{background:linear-gradient(rgba(53,70,200,.86),rgba(38,52,160,.92)),url("assets/ops-bg.jpg") center/cover no-repeat var(--blue);box-shadow:0 20px 44px rgba(69,92,233,.28)}
+  .id-card.rdx:hover{box-shadow:0 30px 58px rgba(69,92,233,.42),0 0 52px rgba(69,92,233,.50)}
+  .id-card h3,.id-card p{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+  .id-tag{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.5rem;padding:.42rem .7rem;border-radius:999px;margin-bottom:1.15rem;position:relative;z-index:1;align-self:flex-start}
+  .cs .id-tag{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .rdx .id-tag{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .id-card h3{font-size:clamp(1.45rem,2.6vw,2.1rem);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:.7rem;position:relative;z-index:1;max-width:15em}
+  .id-card p{font-size:.98rem;line-height:1.6;color:rgba(255,255,255,.82);max-width:26rem;position:relative;z-index:1}
+  .id-meta{font-family:var(--mono);font-size:.76rem;letter-spacing:.03em;margin-top:auto;padding-top:1.05rem;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.92);position:relative;z-index:1;line-height:1.7}
+  .id-code{font-family:var(--mono);font-size:.78rem;line-height:1.75;background:rgba(8,9,12,.72);border:1px solid rgba(255,255,255,.16);border-radius:.7rem;padding:.95rem 1.1rem;margin:1.3rem 0 1.25rem;color:rgba(255,255,255,.92);position:relative;z-index:1;white-space:pre;overflow-x:auto}
+  .id-code .cm{color:rgba(255,255,255,.45)}
+  .id-code .kw{color:#9db1ff}
+  .id-x{align-self:center;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:1.05rem;color:var(--ink);box-shadow:0 10px 26px rgba(16,18,22,.12);flex:none;position:relative;z-index:2}
+  .id-x i{font-style:normal;color:var(--blue)}
+  .id-x b{font-weight:600;color:var(--ink)}
+
+  /* ---------- generic section ---------- */
+  section{padding:clamp(4.5rem,10vw,8.5rem) var(--pad);max-width:110rem;margin:0 auto}
+  .sec-label{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-deep);display:flex;align-items:center;gap:.9rem;margin-bottom:2.6rem}
+  .sec-label::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--blue);flex:none;transform:scale(0);transition:transform .5s var(--ease) .2s}
+  .sec-label.in::before{transform:scale(1)}
+  .sec-label::after{content:"";height:1px;background:var(--line);flex:1;transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) .15s}
+  .sec-label.in::after{transform:scaleX(1)}
+  /* Section heading as a ball — the same circle as the "About me" ball, and
+     placed the same way: at the END of the section above its own, straddling
+     the boundary (negative bottom margin = half the ball, so its lower half
+     overlaps into its own section). The wrapper carries the scroll reveal
+     (rv: appears when scrolled into view, reverses when scrolled away,
+     replays on return) so the magnetic hover transform on the ball itself
+     never fights the reveal transform. */
+  .ball-wrap{position:relative;z-index:6;width:fit-content;margin-top:clamp(2.8rem,5vw,4.2rem);margin-bottom:-5.75rem}
+  .ball-wrap .circle-btn{margin-top:0}
+  .js .ball-wrap{transform:translateY(64px) scale(.7);filter:blur(6px)}
+  .js .ball-wrap.in{transform:none;filter:blur(0)}
+  /* the About me ball keeps its original spot at the end of the intro */
+  .ball-wrap--about{margin-top:2.6rem;margin-bottom:0}
+  /* About me is a link: it still rises/scales in on scroll, but never sits at
+     opacity 0, so it stays operable before its reveal plays */
+  .js .ball-wrap--about{opacity:1}
+  h2.section-ball{margin:0;padding:1.4rem;box-sizing:border-box;line-height:1.3;flex:none}
+  /* sections that a ball overlaps into: room at the top for the ball's lower
+     half above their label, and a short bottom so the next ball sits right
+     at this section's end, on the boundary */
+  section[id]{padding-top:clamp(6.8rem,10vw,8.5rem);padding-bottom:clamp(.6rem,1.2vw,1rem)}
+
+  /* ---------- intro ---------- */
+  .intro{padding-bottom:clamp(.6rem,1.2vw,1rem)}
+  .intro-grid{display:grid;grid-template-columns:1.9fr 1fr;gap:3rem;align-items:start}
+  .intro-big{font-size:clamp(1.9rem,4.3vw,3.6rem);font-weight:500;letter-spacing:-.028em;line-height:1.22;max-width:22em}
+  .intro-big em{font-style:normal;color:var(--blue)}
+  .intro-side p{font-size:1.05rem;line-height:1.65;color:var(--ink-soft);max-width:21rem}
+  .circle-btn{position:relative;display:flex;align-items:center;justify-content:center;width:11.5rem;height:11.5rem;border-radius:50%;background:var(--ink);color:#fff;font-size:1rem;font-weight:500;margin-top:2.6rem;transition:background .4s var(--ease),box-shadow .4s;will-change:transform;overflow:hidden;isolation:isolate;text-align:center}
+  .circle-btn::before{content:"";position:absolute;inset:0;background:var(--blue);border-radius:50%;transform:scale(0);transition:transform .55s var(--ease);z-index:-1}
+  .circle-btn:hover::before{transform:scale(1.02)}
+  .circle-btn:hover{box-shadow:0 18px 40px rgba(69,92,233,.28)}
+  .circle-btn.blue{background:var(--blue)}
+  .circle-btn.blue::before{background:var(--ink)}
+  .circle-btn.blue:hover{background:var(--blue)}
+
+  /* ---------- about ---------- */
+  .about{max-width:none}
+  .about-inner{max-width:110rem;margin:0 auto}
+  section.about-inner{padding-top:clamp(.9rem,1.8vw,1.4rem);padding-bottom:clamp(.6rem,1.2vw,1rem)}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.4fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+  .about-photo{border-radius:1.1rem;overflow:hidden;aspect-ratio:3/4;background:var(--grey);clip-path:inset(0 0 0 0 round 1.1rem);box-shadow:var(--shadow-lg)}
+  .about-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;transform:scale(1.08);transition:transform 1.4s var(--ease),filter .6s}
+  .about-photo:hover img{transform:scale(1.14) rotate(.4deg)}
+  .about-photo.rv{clip-path:inset(12% 8% 12% 8% round 1.1rem)}
+  .about-photo.rv.in{clip-path:inset(0 0 0 0 round 1.1rem);transition:opacity .9s var(--ease),transform .95s var(--ease),filter .9s var(--ease),clip-path 1.1s var(--ease)}
+  .about-text h2{font-size:clamp(1.8rem,3.6vw,3rem);font-weight:500;letter-spacing:-.025em;line-height:1.2;margin-bottom:1.6rem}
+  .about-text p{font-size:1.06rem;line-height:1.7;color:var(--ink-soft);margin-bottom:1.2rem;max-width:44rem}
+  .about-text p strong{color:var(--ink);font-weight:600}
+  .fact-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+  .fact{border:1px solid var(--line);border-radius:999px;padding:.55rem 1.05rem;font-size:.88rem;font-weight:500;background:#fff;transition:all .35s var(--ease);cursor:default}
+  .fact:hover{border-color:var(--ink);background:var(--ink);color:#fff;transform:translateY(-2px)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:clamp(3rem,6vw,5rem);padding-top:2.6rem;border-top:1px solid var(--line)}
+  .stat{position:relative;padding-top:1.1rem}
+  .stat::before{content:"";position:absolute;top:0;left:0;height:3px;width:0;background:var(--blue);transition:width 1s var(--ease) .3s;border-radius:99px}
+  .stat:nth-child(even)::before{background:var(--ink)}
+  .stat.in::before{width:2.6rem}
+  .stat b{display:flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;font-size:clamp(2.2rem,4.6vw,3.8rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+  .stat b .count,.stat b .suffix{display:inline;font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;margin:0;max-width:none;white-space:nowrap}
+  .stat>span{display:block;margin-top:.6rem;font-size:.92rem;color:var(--ink-soft);line-height:1.45;max-width:12rem}
+
+  /* ---------- list rows (research / projects) ---------- */
+  .thesis{font-size:clamp(1.25rem,2.4vw,1.8rem);font-weight:500;letter-spacing:-.02em;line-height:1.35;max-width:56rem;margin-bottom:1rem}
+  .thesis-note{color:var(--ink-soft);font-size:1rem;line-height:1.6;max-width:44rem;margin-bottom:3.2rem}
+  .rows{border-top:1px solid var(--line)}
+  .row{position:relative;border-bottom:1px solid var(--line);cursor:pointer;isolation:isolate}
+  .row::before{content:"";position:absolute;inset:0;background:#f6f6f8;transform:scaleY(0);transform-origin:top;transition:transform .45s var(--ease);z-index:-1}
+  .row:hover::before,.row.open::before{transform:scaleY(1)}
+  .row::after{content:"↗";position:absolute;right:1.2rem;top:50%;width:2.6rem;height:2.6rem;margin-top:-1.3rem;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;opacity:0;transform:translate(-8px,8px) scale(.7) rotate(-12deg);transition:all .4s var(--ease);pointer-events:none}
+  .row:hover::after{opacity:1;transform:none}
+  .row-head{display:grid;grid-template-columns:3.4rem 1fr auto;align-items:center;gap:1.4rem;padding:2rem .6rem;min-height:3rem;transition:padding .45s var(--ease)}
+  .row:hover .row-head{padding-left:1.6rem;padding-right:3.2rem}
+  .row-num{font-size:.85rem;color:var(--muted);font-weight:500;transition:color .3s,transform .4s var(--ease)}
+  .row:hover .row-num{color:var(--blue);transform:translateX(4px)}
+  .row-num{font-family:var(--mono);font-size:.8rem}
+  .row-title{font-size:clamp(1.45rem,3.4vw,2.9rem);font-weight:500;letter-spacing:-.025em;line-height:1.16;transition:color .3s,opacity .3s,transform .4s var(--ease)}
+  .row:hover .row-title{color:#000}
+  .rows:hover .row:not(:hover) .row-title{opacity:.38}
+  .row-meta{text-align:right;font-size:.95rem;color:var(--ink-soft);line-height:1.5;white-space:nowrap;transition:opacity .3s,transform .4s var(--ease)}
+  .row:hover .row-meta{transform:translateX(-.4rem)}
+  .row-meta small{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+  .row-detail{max-height:0;overflow:hidden;transition:max-height .65s var(--ease),opacity .5s;opacity:0}
+  .row.open .row-detail{max-height:34rem;opacity:1}
+  .row-detail-in{padding:0 .6rem 2.2rem 4.8rem;display:grid;grid-template-columns:1.4fr 1fr;gap:2rem}
+  .row-detail p{font-size:1rem;line-height:1.65;color:var(--ink-soft);max-width:36rem}
+  .row-stat b{display:block;font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+  .row-stat span{font-size:.9rem;color:var(--muted);line-height:1.5;display:block;margin-top:.4rem}
+  .row-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;font-weight:600;font-size:.95rem;color:var(--blue);padding:.5rem 0;min-height:2.75rem}
+  .row-link:hover{text-decoration:underline}
+  .row-status{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;font-weight:600;font-size:.88rem;color:var(--grey-deep);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;min-height:2.75rem;box-sizing:border-box}
+  .row-status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--grey);flex:none}
+  .preview{position:fixed;z-index:60;width:21rem;max-width:82vw;background:var(--ink);color:#fff;border-radius:1rem;padding:1.5rem 1.6rem;pointer-events:none;opacity:0;transform:scale(.85) rotate(-2deg);transition:opacity .3s ease,transform .35s cubic-bezier(.22,1,.36,1);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .preview.show{opacity:1;transform:scale(1) rotate(-2deg)}
+  .preview .p-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#a9baff;margin-bottom:.7rem}
+  .preview .p-line{font-size:1.02rem;line-height:1.5;font-weight:500}
+  .preview .p-stat{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line-light);font-size:.9rem;line-height:1.5;color:rgba(255,255,255,.75)}
+  .preview .p-stat b{color:#fff;font-size:1.25rem;display:block;letter-spacing:-.01em}
+
+  /* ---------- experience ---------- */
+  .exp-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:1rem 2.4rem;margin-bottom:2.8rem}
+  .exp-head h3{font-size:clamp(2.2rem,5.5vw,4.4rem);font-weight:500;letter-spacing:-.03em;line-height:1.05}
+  .exp-meta{font-size:1rem;color:var(--ink-soft);line-height:1.6}
+  .exp-meta b{color:var(--ink)}
+  .exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 3.5rem;max-width:70rem}
+  .exp-grid li{display:flex;gap:.9rem;font-size:1.02rem;line-height:1.6;color:var(--ink-soft);padding:1rem .6rem;border-top:1px solid var(--line);transition:background .35s,padding .35s var(--ease),color .3s;border-radius:0 0 .6rem .6rem}
+  .exp-grid li:hover{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.05);padding-left:1rem;color:var(--ink)}
+  .exp-grid li::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:2px;background:var(--blue);margin-top:.55rem;transition:transform .35s var(--ease)}
+  .exp-grid li:hover::before{transform:scale(1.5) rotate(45deg)}
+  .exp-head h3{box-shadow:inset 0 -.14em 0 rgba(69,92,233,.25)}
+  .channel-label{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);margin-top:2.8rem;margin-bottom:.9rem;display:flex;align-items:center;gap:.7rem}
+  .channel-label::before{content:"";width:.5rem;height:.5rem;border-radius:2px;background:var(--blue);flex:none}
+  .channel-label strong{color:var(--ink);font-weight:600}
+  .channel-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:0}
+  .channel.key{background:var(--carbon);color:#fff;border-color:var(--carbon);border-bottom:2px solid var(--blue);font-weight:600}
+  .channel{border:1px solid var(--line);border-radius:999px;padding:.6rem 1.15rem;font-size:.9rem;font-weight:500;transition:all .35s var(--ease);cursor:default}
+  .channel:hover{background:var(--carbon);color:#fff;border-color:var(--carbon);transform:translateY(-3px);box-shadow:0 10px 20px rgba(69,92,233,.25);border-bottom:2px solid var(--blue)}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+  .skill-group h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em;margin-bottom:1.2rem;display:flex;align-items:center;gap:.7rem}
+  .skill-group h3::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--blue)}
+  .skills-grid .skill-group:nth-child(3) h3::before{background:var(--ink)}
+  .skill-group li{padding:.85rem .4rem;border-top:1px solid var(--line);font-size:1rem;color:var(--ink-soft);display:flex;justify-content:space-between;gap:1rem;transition:all .3s var(--ease);position:relative}
+  .skill-group li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--blue);transition:width .45s var(--ease)}
+  .skill-group li:hover{padding-left:.9rem;background:#fafafa;color:var(--ink)}
+  .skill-group li:hover::after{width:100%}
+  .skill-group li b{color:var(--ink);font-weight:500;text-align:right;transition:color .3s}
+  .skill-group li:hover b{color:var(--blue)}
+
+  /* ---------- education ---------- */
+  .edu-rows{border-top:1px solid var(--line)}
+  .edu-row{display:grid;grid-template-columns:1.3fr 1fr auto;gap:1.4rem;align-items:baseline;padding:1.9rem .6rem;border-bottom:1px solid var(--line);transition:background .35s,padding .4s var(--ease)}
+  .edu-row:hover{background:#f8f8f9;padding-left:1.2rem;padding-right:.2rem}
+  .edu-row h3{font-size:clamp(1.3rem,2.6vw,2rem);font-weight:500;letter-spacing:-.02em}
+  .edu-row p{color:var(--ink-soft);font-size:1rem;line-height:1.55}
+  .edu-row .yrs{font-size:.95rem;color:var(--muted);white-space:nowrap}
+  .edu-row.next h3{color:var(--blue)}
+
+  /* ---------- footer / contact ---------- */
+  .footer-wrap{background:transparent}
+  .footer{background:var(--ink);color:#fff;border-radius:50% 50% 0 0/4.5rem 4.5rem 0 0;padding:clamp(6.8rem,10vw,8.5rem) var(--pad) 2rem;max-width:none}
+  .footer-inner{max-width:110rem;margin:0 auto}
+  .foot-title{display:flex;align-items:center;gap:clamp(1rem,3vw,2.2rem);flex-wrap:wrap}
+  .foot-avatar{width:clamp(4.2rem,8vw,6.8rem);height:clamp(4.2rem,8vw,6.8rem);border-radius:50%;object-fit:cover;object-position:top center;flex:none}
+  .foot-title h3{font-size:clamp(2.9rem,8.5vw,7rem);font-weight:500;letter-spacing:-.035em;line-height:1.02}
+  .foot-line{position:relative;height:1px;background:var(--line-light);margin:clamp(3rem,6vw,4.5rem) 0 3rem}
+  .foot-line .circle-btn{position:absolute;right:8%;top:50%;margin-top:-5.25rem;width:10.5rem;height:10.5rem}
+  .foot-pills{display:flex;flex-wrap:wrap;gap:.9rem}
+  .pill{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:1rem 1.7rem;font-size:1rem;font-weight:500;min-height:3.4rem;transition:border-color .3s,transform .35s var(--ease),box-shadow .35s;position:relative;overflow:hidden;isolation:isolate}
+  .pill::before{content:"";position:absolute;inset:0;background:var(--blue);transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1;border-radius:inherit}
+  .pill:hover::before{transform:translateY(0)}
+  .pill:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 12px 28px rgba(69,92,233,.35)}
+  .foot-bottom{display:flex;flex-wrap:wrap;gap:1.6rem 3.5rem;justify-content:space-between;margin-top:clamp(3.5rem,7vw,5.5rem);padding-top:1.8rem;border-top:1px solid var(--line-light);font-size:.92rem}
+  .foot-bottom .fb-label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
+  .foot-bottom a{padding:.4rem 0;min-height:2.4rem;display:inline-flex;align-items:center;position:relative}
+  .foot-bottom a::after{content:"";position:absolute;left:0;bottom:.2rem;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+  .foot-bottom a:hover::after{transform:scaleX(1);transform-origin:left}
+  .fb-group{display:flex;gap:2.6rem;flex-wrap:wrap}
+  .socials{display:flex;gap:1.6rem}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .identity-grid{grid-template-columns:1fr}
+    .id-x{margin:-1.9rem auto;transform:rotate(90deg)}
+    .intro-grid,.about-grid,.skills-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .exp-grid{grid-template-columns:1fr}
+    .row-detail-in{grid-template-columns:1fr;padding-left:.6rem}
+    .edu-row{grid-template-columns:1fr;gap:.4rem}
+    .preview{display:none}
+  }
+  @media (max-width:640px){
+    .topnav a{padding:.8rem .55rem;font-size:.9rem}
+    .hero-mid{flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-top:6rem;gap:1.4rem}
+    .located{order:2;font-size:.88rem;padding:.7rem 1.2rem .7rem var(--pad)}
+    .globe{width:2.6rem;height:2.6rem}
+    .hero-role{order:1;margin-top:0;width:auto;max-width:100%}
+    .hero-role h2{font-size:clamp(1.45rem,7vw,1.7rem)}
+    .hero-role p{display:none}
+    .hero-photo{height:62%}
+    .row-head{grid-template-columns:1fr auto;padding:1.5rem .2rem}
+    .row-num{display:none}
+    .row-title{font-size:1.35rem;min-width:0}
+    .row-meta{font-size:.82rem;white-space:normal;max-width:9rem;min-width:0}
+    .row-meta small{line-height:1.45}
+    .row:hover .row-head{padding-left:.2rem;padding-right:.2rem}
+    .row::after{display:none}
+    .row:hover .row-meta{transform:none}
+    .foot-line .circle-btn{width:8.2rem;height:8.2rem;right:2%;margin-top:-4.1rem}
+    .circle-btn{width:9.5rem;height:9.5rem}
+    .ball-wrap{margin-bottom:-4.75rem}
+    .ball-wrap--about{margin-bottom:0}
+    .menu-btn{width:3.9rem;height:3.9rem}
+  }
+  /* hero headline line reveal */
+  .hero-role h2{overflow:hidden}
+  .hero-role h2 .line{display:block;overflow:hidden}
+  .hero-role h2 .line>span{display:block;animation:lineUp 1s var(--ease) both}
+  .hero-role h2 .line:nth-child(2)>span{animation-delay:.12s}
+  @keyframes lineUp{from{transform:translateY(110%)}to{transform:none}}
+  .foot-avatar{transition:transform .5s var(--ease),box-shadow .5s}
+  .foot-title:hover .foot-avatar{transform:scale(1.05) rotate(-2deg);box-shadow:0 16px 32px rgba(0,0,0,.35)}
+  .foot-title h3{transition:letter-spacing .5s var(--ease)}
+  section{scroll-margin-top:.5rem}
+
+  @media print{
+    .rv,.js .rv{transform:none !important;opacity:1 !important;filter:none !important;animation:none !important}
+    [data-stagger]>*,.js [data-stagger]>*{transform:none !important;opacity:1 !important}
+    .word>span{transform:none !important;animation:none !important}
+    .menu-btn,.page-curtain,.scroll-progress{display:none !important}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+    .rv,.js .rv{transform:none;opacity:1;filter:none;animation:none}
+    [data-stagger]>*,.js [data-stagger]>*{transform:none;opacity:1}
+    .page-curtain{display:none}
+    .word>span,.js .word>span{transform:none;animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="page-curtain" aria-hidden="true"><span>&lt;/&gt; Computer Science <i>×</i> <b>RDX Sports</b><br />Muhammad Ilyas — Portfolio</span></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="page-bg" id="pageBg" aria-hidden="true"></div>
+
+<!-- floating menu button -->
+<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+
+<!-- full-screen menu -->
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <div class="menu-inner">
+    <p class="menu-label">Navigation</p>
+    <nav class="menu-links">
+      <a href="#top" style="transition-delay:.15s"><small>01</small>Home</a>
+      <a href="#about" style="transition-delay:.22s"><small>02</small>About</a>
+      <a href="#research" style="transition-delay:.29s"><small>03</small>Research</a>
+      <a href="#projects" style="transition-delay:.36s"><small>04</small>Projects</a>
+      <a href="#contact" style="transition-delay:.43s"><small>05</small>Contact</a>
+    </nav>
+    <div class="menu-foot">
+      <a href="mailto:muhammad.ilyas272877@gmail.com">muhammad.ilyas272877@gmail.com</a>
+      <a href="tel:+923130924030">+92 313 0924030</a>
+      <a href="assets/Muhammad_Ilyas_CV.pdf" download>Download CV ↓</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="topbar">
+    <a class="brand" href="#top">© 2026 Muhammad Ilyas</a>
+    <nav class="topnav">
+      <a href="#research">Research</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <div class="hero-photo" id="heroPhoto">
+    <img src="assets/muhammad-ilyas.webp" alt="Portrait of Muhammad Ilyas in a black suit" />
+  </div>
+
+  <div class="hero-mid">
+    <div class="located">
+      <div>
+        Located in<br />Rawalpindi, Pakistan
+      </div>
+      <div class="globe" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.1"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg>
+      </div>
+    </div>
+    <div class="hero-role">
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 9v10H9"/></svg>
+      <h2><span class="line"><span>Inventory Executive</span></span><span class="line"><span>&amp; Smart SCM Researcher</span></span></h2>
+      <p>Managing RDX Sports inventory on Amazon, eBay &amp; Walmart — keeping stock accurate across marketplaces, and proving with data where every scarce unit should go.</p>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Muhammad Ilyas <i>—</i> Muhammad Ilyas <i>—</i>&nbsp;</span>
+      <span>Muhammad Ilyas <i>—</i> Muhammad Ilyas <i>—</i>&nbsp;</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= IDENTITY — CS × RDX ================= -->
+<div class="identity" aria-label="Background and work" data-bg="#ffffff">
+  <div class="identity-grid">
+    <article class="id-card cs rv rv-left">
+      <span class="id-tag">&lt;/&gt; The CS Side — Studies</span>
+      <h3>Computer Science mind, data first</h3>
+      <p>BCS (Hons) graduate who codes his own research — Python forecasting, demand recovery and simulation turned into seven working papers.</p>
+      <pre class="id-code"><span class="cm"># my under-10 rule, as code</span>
+<span class="kw">if</span> stock &lt; 10:
+    send_all_to(top_channel)
+<span class="kw">else</span>:
+    split_by_forecast()</pre>
+      <p class="id-meta">BCS (Hons) · CGPA 3.68/4.00<br />Python · LightGBM · XGBoost · scikit-learn</p>
+    </article>
+    <div class="id-x rv rv-d1" aria-hidden="true"><span><i>&lt;/</i><b>&gt;</b></span></div>
+    <article class="id-card rdx rv rv-right rv-d2">
+      <span class="id-tag">The RDX Side — Work</span>
+      <h3>Sport-brand operations, every day</h3>
+      <p>Inventory Executive managing RDX Sports inventory on Amazon, eBay and Walmart — plus Shopify and TikTok Shop — across Canada, USA and UAE. Scarce units and missing stock, handled daily — plus LYMA Bedding in the UK and Germany.</p>
+      <p class="id-meta">RDX Sports · Since Nov 2023<br />Amazon · eBay · Walmart — via Linnworks</p>
+    </article>
+  </div>
+</div>
+
+<!-- ================= INTRO ================= -->
+<section class="intro" data-bg="#ffffff">
+  <div class="intro-grid">
+    <p class="intro-big rv">Keeping shelves stocked across <em>five countries</em> by day — and testing, with real data, where every scarce unit should go, by night.</p>
+    <div class="intro-side">
+      <p class="rv rv-d1">The combination of hands-on Linnworks operations, Python forecasting and seven working papers puts me in a rare place in the supply chain world: I run the problem daily, then I research it.</p>
+      <div class="ball-wrap ball-wrap--about rv"><a class="circle-btn magnetic" href="#about">About me</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<div class="about" id="about" data-bg="#eceef2">
+  <section class="about-inner">
+    <p class="sec-label rv">About</p>
+    <div class="about-grid">
+      <figure class="about-photo rv rv-zoom">
+        <img src="assets/portrait.jpg" alt="Muhammad Ilyas, Inventory Executive at iGate Technologies" loading="lazy" />
+      </figure>
+      <div class="about-text">
+        <h2 class="rv">The person behind<br />the stock counts</h2>
+        <p class="rv">I'm a <strong>Computer Science graduate</strong> working as an <strong>Inventory Executive</strong> in the Supply Chain Management department at <strong>iGate Technologies, Pakistan</strong>. Since November 2023 I've managed end-to-end inventory for <strong>RDX Sports</strong> (Canada, USA, UAE) — including its inventory on <strong>Amazon, eBay and Walmart</strong> — and for <strong>LYMA Bedding</strong> (UK &amp; Germany), comparing Linnworks stock against every marketplace, investigating missing stock, and deciding where scarce units earn the most.</p>
+        <p class="rv">Off the operations floor, I research the exact problems I meet at work. My <strong>seven working papers</strong> form one connected thesis system — <strong>data-driven allocation of scarce inventory across multi-channel e-commerce platforms</strong> — testing my own under-10 allocation rule against forecast-driven and demand-recovery methods, on simulated warehouses and real stock-out-censored retail data.</p>
+        <p class="rv"><strong>Latest, December 2026:</strong> the main allocation paper is complete with its journal submission package ready, Landed has been upgraded to exact-image product matching, and two new tools — an Office Inventory Checker for LYMA UK/DE and Smart SCM GPT Advanced, a local AI assistant — are built and in testing. Next step: a research master's in <strong>Smart Supply Chain — AI + supply chain management</strong>, preparing a CSC application for the 2027 intake in China.</p>
+        <div class="fact-row rv" data-stagger>
+          <span class="fact">Rawalpindi, Pakistan</span>
+          <span class="fact">iGate Technologies</span>
+          <span class="fact">Since Nov 2023</span>
+          <span class="fact">Smart Supply Chain · AI + SCM</span>
+          <span class="fact">CSC 2027 preparation</span>
+          <span class="fact">Updated Dec 2026</span>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b><span class="count" data-count="3">3</span><span class="suffix">+</span></b><span>Years as Inventory Executive</span></div>
+      <div class="stat rv rv-d1"><b><span class="count" data-count="7">7</span></b><span>Working papers, one thesis system</span></div>
+      <div class="stat rv rv-d2"><b><span class="count" data-count="700">700</span><span class="suffix">K</span></b><span>Store-product days of real retail data analysed</span></div>
+      <div class="stat rv rv-d3"><b><span class="count" data-count="5">5</span></b><span>Countries' inventory managed</span></div>
+    </div>
+    <div class="ball-wrap rv"><h2 class="circle-btn section-ball magnetic">Work Experience</h2></div>
+  </section>
+</div>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" data-bg="#e3e9fd">
+  <p class="sec-label rdx-lbl rv">Work experience — RDX Sports</p>
+  <div class="exp-head rv">
+    <h3>Inventory Executive</h3>
+    <p class="exp-meta"><b>iGate Technologies</b> — SCM Department, Pakistan<br />November 2023 — Present</p>
+  </div>
+  <ul class="exp-grid">
+    <li class="rv">Manage RDX Sports inventory on eBay, Amazon, Walmart and Shopify — end-to-end across Canada, USA and UAE — and LYMA Bedding inventory in the UK (eBay, Amazon, website, TikTok) and Germany (Amazon, website), all through Linnworks.</li>
+    <li class="rv">Compare stock in Linnworks against the Amazon, eBay and Walmart listings; monitor levels and investigate missing stock to protect availability and accuracy.</li>
+    <li class="rv">Allocate scarce stock: when an item drops under 10 units, keep it on the marketplace where its sales are highest.</li>
+    <li class="rv">Run bulk inventory updates in Excel across all marketplaces instead of item-by-item edits.</li>
+    <li class="rv">Track returns — consolidate daily and weekly warehouse files into a single Google Sheets returns record.</li>
+    <li class="rv">Suggest substitute items for out-of-stock products so Customer Support can save the sale instead of losing it.</li>
+  </ul>
+  <p class="channel-label rv">RDX Sports inventory — managed daily on <strong>Amazon · eBay · Walmart</strong></p>
+  <div class="channel-row rv" data-stagger>
+    <span class="channel key">Amazon — RDX Sports</span>
+    <span class="channel key">eBay — RDX Sports</span>
+    <span class="channel key">Walmart — RDX Sports</span>
+    <span class="channel">Linnworks</span>
+    <span class="channel">Shopify</span>
+    <span class="channel">TikTok Shop</span>
+    <span class="channel">LYMA websites — UK · DE</span>
+  </div>
+  <div class="ball-wrap rv"><h2 class="circle-btn section-ball magnetic">Research</h2></div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section id="research" data-bg="#e2e6ec">
+  <p class="sec-label rv">Research — seven working papers</p>
+  <h3 class="thesis rv">Thesis system: “Data-Driven Allocation of Scarce Inventory Across Multi-Channel E-Commerce Platforms — Improving Sell-Through and Reducing Stock-Outs.”</h3>
+  <p class="thesis-note rv">Seven connected working papers — the three strongest first, then the earlier pilot studies. Working papers, not yet peer-reviewed or published; the main allocation paper is complete and its IJPE submission package is ready, with submission planned after the CSC applications (forecasting first, then forecast-accuracy, then allocation). Hover a paper to preview it; tap to read the key result. Negative results are reported as honestly as the wins.</p>
+
+  <div class="rows" id="paperRows">
+    <article class="row rv" data-tag="Paper 01 · Main paper · Real data" data-line="First rebuild the hidden demand, then send each scarce unit where it earns the most." data-stat="12 of 12" data-stat-note="Larger-pool tests won against proportional allocation; also ahead in every June and May setting">
+      <div class="row-head">
+        <span class="row-num">/ 01</span>
+        <h3 class="row-title">Learning to Allocate Scarce Retail Inventory from Stock-Out-Censored Sales</h3>
+        <p class="row-meta"><small>Main paper · Complete · IJPE package ready</small>2026</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>The main paper of the thesis system. Sales records hide true demand whenever an item stocks out, so allocation rules trained on raw sales learn the wrong lesson. This paper reconstructs the hidden demand first, then allocates scarce units across channels — eleven methods compared head-to-head. Where the champion loses (the simulated under-10 case) is reported too. Complete at v6.1 in December 2026 — 304 numbers verified, 57 references, IJPE submission package ready.</p>
+        <div class="row-stat"><b>12 of 12</b><span>Larger-pool tests beaten against proportional allocation — and ahead in every June and May setting tested.</span></div>
+      </div></div>
+    </article>
+
+    <article class="row rv" data-tag="Paper 02 · Real public data" data-line="Sales only show what customers bought — not what they wanted when the shelf was empty." data-stat="MAE 0.33" data-stat-note="Beat ten demand-recovery alternatives; won 27 of 28 days">
+      <div class="row-head">
+        <span class="row-num">/ 02</span>
+        <h3 class="row-title">Censored Demand Forecasting in Fresh Retail: How Stock-Outs Hide Real Demand in FreshRetailNet-50K</h3>
+        <p class="row-meta"><small>Real data · 700K days</small>2026</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>On FreshRetailNet-50K — 700,000 store-product days — recorded sales understate true demand whenever an item is out of stock for part of the day. Training the forecaster only on fully-available “clean days” recovers the hidden demand better than ten alternative recovery methods.</p>
+        <div class="row-stat"><b>MAE 0.33</b><span>Best forecast error — ahead of ten demand-recovery alternatives, winning 27 of 28 test days.</span></div>
+      </div></div>
+    </article>
+
+    <article class="row rv" data-tag="Paper 03 · Real data · Check60" data-line="A better forecast only matters if it changes where the units go — this paper finds exactly when it does." data-stat="5 of 5" data-stat-note="Frozen confirmation comparisons passed by the Flat60 rule">
+      <div class="row-head">
+        <span class="row-num">/ 03</span>
+        <h3 class="row-title">When Does Forecast Accuracy Matter for Scarce Inventory Allocation? Evidence from Stock-Out-Censored Retail Sales</h3>
+        <p class="row-meta"><small>Flat60 rule · Check60</small>2026</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>Everyone assumes a more accurate forecast automatically means better allocation. This paper tests when that is actually true, and distils the answer into the Flat60 rule — locked in advance, then put through a frozen confirmation it could not be tuned to pass. A Check60 record-check extension carries the same discipline to inventory record checking.</p>
+        <div class="row-stat"><b>5 of 5</b><span>Frozen confirmation comparisons passed by the Flat60 rule, with the Check60 record-check extension alongside.</span></div>
+      </div></div>
+    </article>
+
+    <article class="row rv" data-tag="Paper 04 · Simulation pilot" data-line="When stock is short, send each unit where tomorrow's demand will be highest — and prove it with numbers." data-stat="20,902 → 20,103" data-stat-note="Total cost at 85% supply, forecast-driven vs manual rule">
+      <div class="row-head">
+        <span class="row-num">/ 04</span>
+        <h3 class="row-title">Forecast-Driven Allocation of Scarce Inventory in a Four-Location Retail System</h3>
+        <p class="row-meta"><small>Simulation · XGBoost</small>2026</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>Three allocation rules compared on a simulated warehouse (30 products, 4 locations, 28 days): my manual under-10 rule, demand-proportional, and XGBoost forecast-driven. The first time the under-10 rule was ever tested with numbers — in the main scenario it never triggers, so manual and proportional tie.</p>
+        <div class="row-stat"><b>20,902 → 20,103</b><span>Total cost at 85% supply, forecast-driven vs manual rule. Forecast error fell from 3.81 to 3.15 units.</span></div>
+      </div></div>
+    </article>
+
+    <article class="row rv" data-tag="Paper 05 · Simulation pilot" data-line="The computer says the item is there — but the picker's bin is empty." data-stat="89.97%" data-stat-note="First-pick success left at 10% record error; 2.06% of orders lost">
+      <div class="row-head">
+        <span class="row-num">/ 05</span>
+        <h3 class="row-title">When the System Says Available but the Shelf Is Empty: The Cost of Inventory Record Inaccuracy</h3>
+        <p class="row-meta"><small>Simulation · Warehouse</small>2026</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>Two different errors measured separately: wrong bin addresses vs genuinely empty shelves. They cost differently and fix differently — address errors yield to cycle counting, stock shortages to allocation. This is the discrepancy problem from my day job, priced.</p>
+        <div class="row-stat"><b>89.97%</b><span>First-pick success remaining at 10% record error — and 2.06% of orders lost entirely.</span></div>
+      </div></div>
+    </article>
+
+    <article class="row rv" data-tag="Paper 06 · Simulation" data-line="Put fast-moving products near dispatch — or give every product a nearby bin." data-stat="85.14 m / order" data-stat-note="Optimised layout, against a proven lower bound of 85.03 m">
+      <div class="row-head">
+        <span class="row-num">/ 06</span>
+        <h3 class="row-title">Where to Put It So You Can Find It: Storage Assignment &amp; Travel-Distance Optimisation</h3>
+        <p class="row-meta"><small>Simulation · Layout</small>2026</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>Five warehouse layouts tested on identical orders, stock and address errors, separating two ideas that are usually blurred: popularity-based placement vs giving more products a nearby bin. Both work — differently — and a lower-bound proof shows the winning layout is nearly optimal.</p>
+        <div class="row-stat"><b>85.14 m / order</b><span>Optimised layout distance, against a theoretical lower bound of 85.03 m — almost no room left to improve.</span></div>
+      </div></div>
+    </article>
+
+    <article class="row rv" data-tag="Paper 07 · Simulation" data-line="Don't walk back to dispatch after every order — batch the orders that live in the same aisle." data-stat="212 → 69 m" data-stat-note="Travel per order after batching; route optimisation added nothing — reported as an honest tie">
+      <div class="row-head">
+        <span class="row-num">/ 07</span>
+        <h3 class="row-title">Picking Faster with Less Walking: Order Picking &amp; Route Optimisation in a Retail Warehouse</h3>
+        <p class="row-meta"><small>Simulation · Picking</small>2026</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>Four picking strategies compared — single-order, batch, parallel-zone and route-optimised batch. Batching was the big win; route optimisation on top added nothing, and the paper says so. Most people only publish what worked — this one publishes what didn't.</p>
+        <div class="row-stat"><b>212 → 69 m</b><span>Travel per order with batching (212.09 m → 69.17 m). Route optimisation: an honest tie.</span></div>
+      </div></div>
+    </article>
+  </div>
+  <div class="ball-wrap rv"><h2 class="circle-btn section-ball magnetic">Projects &amp; Tools</h2></div>
+</section>
+
+<!-- floating paper preview (desktop) -->
+<div class="preview" id="preview" aria-hidden="true">
+  <p class="p-tag" id="pvTag"></p>
+  <p class="p-line" id="pvLine"></p>
+  <div class="p-stat"><b id="pvStat"></b><span id="pvStatNote"></span></div>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" data-bg="#d9e2fc">
+  <p class="sec-label rv">Projects — tools I build &amp; use</p>
+  <div class="rows">
+    <article class="row rv">
+      <div class="row-head">
+        <span class="row-num">/ 01</span>
+        <h3 class="row-title">Supply Chain Agent</h3>
+        <p class="row-meta"><small>Live web app</small>Tool ↗</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>One connected agent with five modules — Demand Forecasting, Allocation Simulator, Record Check, Inventory Sync Checker and Reorder Calculator. It trains on real uploaded inventory and sales data; sample data is included only as a demo. The working system behind the research above.
+        <br /><a class="row-link" href="https://supply-chain-agent-muhammad.streamlit.app/" target="_blank" rel="noopener">Open the live app ↗</a></p>
+        <div class="row-stat"><b>5 modules</b><span>Forecast, allocate, record-check, sync-check and reorder — one pipeline, real data in.</span></div>
+      </div></div>
+    </article>
+    <article class="row rv">
+      <div class="row-head">
+        <span class="row-num">/ 02</span>
+        <h3 class="row-title">Demand Forecasting Toolkit</h3>
+        <p class="row-meta"><small>Live · Python · LightGBM</small>Tool ↗</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>Live forecasting toolkit with clean-day training, so stock-out periods don't teach the model the wrong demand. Built on scikit-learn, XGBoost and LightGBM; the engine behind Paper 2's censored-demand results.
+        <br /><a class="row-link" href="https://demand-pew9e9w8lum4xm4jgteow2.streamlit.app/" target="_blank" rel="noopener">Open the live app ↗</a></p>
+        <div class="row-stat"><b>700K days</b><span>Store-product days of FreshRetailNet-50K run through it.</span></div>
+      </div></div>
+    </article>
+    <article class="row rv">
+      <div class="row-head">
+        <span class="row-num">/ 03</span>
+        <h3 class="row-title">Barcode Labels Generator</h3>
+        <p class="row-meta"><small>Live web app</small>Tool ↗</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>Turns an Excel sheet of SKUs into print-ready barcode label PDFs — built for warehouse labelling work and live on the web for anyone to use. An offline version was delivered in December 2026; physical printer testing is still pending.
+        <br /><a class="row-link" href="https://barcode-labels-generator.streamlit.app/" target="_blank" rel="noopener">Open the live app ↗</a></p>
+        <div class="row-stat"><b>Excel → PDF</b><span>One upload in, print-ready labels out.</span></div>
+      </div></div>
+    </article>
+    <article class="row rv">
+      <div class="row-head">
+        <span class="row-num">/ 04</span>
+        <h3 class="row-title">Landed — Product sourcing and landed cost</h3>
+        <p class="row-meta"><small>Live web app</small>Tool ↗</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>AI product sourcing: search by name or photo, match the exact same product across wholesale offers (vision + embedding matching), filter by MOQ, then work through landed cost for Pakistan, UK and Germany, Amazon/eBay profit and a quotation request — step by step, one main action per screen. Upgraded in December 2026 to exact-image matching with case-to-unit pricing; live name-search tests pass, photo matching still being verified.
+        <br /><a class="row-link" href="https://landed-ilyas.streamlit.app/" target="_blank" rel="noopener">Open the live app ↗</a></p>
+        <div class="row-stat"><b>Search → Profit</b><span>Name/photo search, exact-image matching, MOQ filter, landed cost, marketplace profit and RFQ draft.</span></div>
+      </div></div>
+    </article>
+    <article class="row rv">
+      <div class="row-head">
+        <span class="row-num">/ 05</span>
+        <h3 class="row-title">Office Inventory Checker</h3>
+        <p class="row-meta"><small>Built &amp; tested · Dec 2026</small>Tool</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>Step-by-step checker for LYMA Bedding UK and Germany: upload the Linnworks query file first, then any one marketplace file (Amazon, Shopify, TikTok or eBay), and get red / yellow / green actions — stop, fix quantity, or activate — with Excel/CSV downloads. Built and tested on real office files in December 2026; a clean deploy package is ready, kept private because it handles office data.
+        <br /><span class="row-status">Built &amp; tested — private office tool</span></p>
+        <div class="row-stat"><b>Red · Yellow · Green</b><span>Linnworks vs marketplace stock, turned into a short action list instead of a full-catalogue check.</span></div>
+      </div></div>
+    </article>
+    <article class="row rv">
+      <div class="row-head">
+        <span class="row-num">/ 06</span>
+        <h3 class="row-title">Smart SCM GPT Advanced</h3>
+        <p class="row-meta"><small>Local AI · In testing · Dec 2026</small>Tool</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>A local AI supply-chain assistant running on my own PC through Ollama — multi-turn chat over my own files, Excel analysis, forecasting and allocation help, marketplace stock checks, low-stock alerts, RFQ drafts, voice and Roman Urdu. Built in December 2026 and now being installed and tested on my own system before any verdict.
+        <br /><span class="row-status">In testing on my own PC</span></p>
+        <div class="row-stat"><b>7B / 14B local</b><span>Private, offline-capable AI help for inventory work — no office data leaves the machine.</span></div>
+      </div></div>
+    </article>
+    <article class="row rv">
+      <div class="row-head">
+        <span class="row-num">/ 07</span>
+        <h3 class="row-title">Stock Health Dashboard</h3>
+        <p class="row-meta"><small>Built — deployment in progress</small>Tool</p>
+      </div>
+      <div class="row-detail"><div class="row-detail-in">
+        <p>A single view of stock health across channels — what is running low, what is sitting too long, and what needs attention first — so the daily check starts from the exceptions, not the full catalogue.
+        <br /><span class="row-status">Built — deployment in progress</span></p>
+        <div class="row-stat"><b>Exceptions first</b><span>Low, ageing and at-risk stock surfaced before everything else.</span></div>
+      </div></div>
+    </article>
+  </div>
+  <div class="ball-wrap rv"><h2 class="circle-btn section-ball magnetic">Skills</h2></div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" data-bg="#e9ebef">
+  <p class="sec-label rv">Skills</p>
+  <div class="skills-grid">
+    <div class="skill-group rv">
+      <h3>Inventory &amp; Operations</h3>
+      <ul data-stagger>
+        <li>Multi-channel inventory <b>Daily</b></li>
+        <li>Scarce-stock allocation <b>Under-10 rule</b></li>
+        <li>Linnworks reconciliation <b>Daily</b></li>
+        <li>Missing-stock investigation <b>Daily</b></li>
+        <li>Returns tracking <b>Sheets</b></li>
+        <li>Out-of-stock substitution <b>Daily</b></li>
+        <li>Bulk inventory uploads <b>Excel</b></li>
+      </ul>
+    </div>
+    <div class="skill-group rv rv-d1">
+      <h3>Data &amp; Code</h3>
+      <ul data-stagger>
+        <li>Python <b>scikit-learn</b></li>
+        <li>Demand forecasting <b>XGBoost</b></li>
+        <li>Forecasting <b>LightGBM</b></li>
+        <li>Inventory allocation <b>11 methods tested</b></li>
+        <li>App building <b>Streamlit</b></li>
+        <li>Spreadsheets <b>Excel · Sheets</b></li>
+        <li>Simulation studies <b>Python</b></li>
+        <li>Local AI assistants <b>Ollama</b></li>
+        <li>Vision product matching <b>CLIP</b></li>
+        <li>Data analysis <b>Python</b></li>
+      </ul>
+    </div>
+    <div class="skill-group rv rv-d2">
+      <h3>Platforms</h3>
+      <ul data-stagger>
+        <li>Order &amp; stock hub <b>Linnworks</b></li>
+        <li>Marketplace <b>eBay</b></li>
+        <li>Marketplace <b>Amazon</b></li>
+        <li>Marketplace <b>Walmart</b></li>
+        <li>Storefront <b>Shopify</b></li>
+        <li>Social commerce <b>TikTok Shop</b></li>
+        <li>Markets <b>CA · US · AE · UK · DE</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ball-wrap rv"><h2 class="circle-btn section-ball magnetic">Education</h2></div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education" data-bg="#dfe7fd">
+  <p class="sec-label rv">Education — Computer Science</p>
+  <div class="edu-rows">
+    <div class="edu-row rv">
+      <h3>BCS (Hons), Computer Science</h3>
+      <p>Abdul Wali Khan University Mardan — CGPA <b>3.68 / 4.00</b>, highest among 120 students in the graduating batch. Degree taught in English. Final Year Project: Abstractive Text Summarization Using Deep Learning.</p>
+      <span class="yrs">2019 — 2023</span>
+    </div>
+    <div class="edu-row rv">
+      <h3>DAE, Civil Technology</h3>
+      <p>Charsadda Institute of Technology — pre-engineering diploma, 2,378 / 3,450 marks.</p>
+      <span class="yrs">2015 — 2018</span>
+    </div>
+    <div class="edu-row rv">
+      <h3>Next: research master's — Smart Supply Chain</h3>
+      <p>AI + supply chain management, with a thesis direction around 70% AI and 30% supply chain: scarce-inventory allocation, demand forecasting and stock-out-censored demand recovery, tested on real data. Preparing a CSC application for the 2027 intake in China — study plan ready, final university decision pending.</p>
+      <span class="yrs">2027 intake</span>
+    </div>
+  </div>
+  <div class="ball-wrap rv"><h2 class="circle-btn blue section-ball magnetic">Contact</h2></div>
+</section>
+
+<!-- ================= CONTACT / FOOTER ================= -->
+<div class="footer-wrap" id="contact" data-bg="#101216">
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="foot-title rv">
+        <img class="foot-avatar" src="assets/portrait.jpg" alt="Muhammad Ilyas" loading="lazy" />
+        <h3>Let's work<br />together</h3>
+      </div>
+      <div class="foot-line rv">
+        <a class="circle-btn blue magnetic" href="mailto:muhammad.ilyas272877@gmail.com">Get in touch</a>
+      </div>
+      <div class="foot-pills rv" data-stagger>
+        <a class="pill" href="mailto:muhammad.ilyas272877@gmail.com">muhammad.ilyas272877@gmail.com</a>
+        <a class="pill" href="tel:+923130924030">+92 313 0924030</a>
+        <a class="pill" href="assets/Muhammad_Ilyas_CV.pdf" download>Download CV ↓</a>
+      </div>
+      <div class="foot-bottom rv">
+        <div class="fb-group">
+          <div>
+            <p class="fb-label">Version</p>
+            <p>Updated 19 December 2026</p>
+          </div>
+          <div>
+            <p class="fb-label">Local time — Pakistan</p>
+            <p id="pktClock">--:-- PKT</p>
+          </div>
+        </div>
+        <div>
+          <p class="fb-label">Reach me</p>
+          <div class="socials">
+            <a href="mailto:muhammad.ilyas272877@gmail.com">Email</a>
+            <a href="tel:+923130924030">Phone</a>
+            <a href="assets/Muhammad_Ilyas_CV.pdf" download>CV</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  /* ---------- reveal on scroll — fully reversible: a block animates IN when
+     scrolling brings it into view, animates back OUT when it leaves the
+     viewport, and replays the same transition every time it returns.
+     A rect check on scroll mirrors the same in/out logic as a fallback. ---------- */
+  var watchers = [];
+  var io = null;
+  function setWatch(w, on){
+    if(w.once && w.fired && !on) return;   /* one-shot watchers (counters) never switch back off */
+    if(on === w.on) return;
+    w.on = on;
+    if(on) w.fired = true;
+    w.fn(w.el, on);
+    if(w.once && on && io) io.unobserve(w.el);
+  }
+  if("IntersectionObserver" in window){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        watchers.forEach(function(w){ if(w.el === en.target) setWatch(w, en.isIntersecting); });
+      });
+    }, {threshold:.1, rootMargin:"0px 0px -7% 0px"});
+  }
+  function watch(el, fn, once){
+    var w = {el:el, fn:fn, once:!!once, on:false, fired:false};
+    watchers.push(w);
+    if(io) io.observe(el);
+  }
+  function checkWatchers(){
+    var limit = window.innerHeight * .93;
+    watchers.forEach(function(w){
+      var r = w.el.getBoundingClientRect();
+      setWatch(w, r.top < limit && r.bottom > 0);
+    });
+  }
+  var checkQueued = false;
+  function queueCheck(){
+    if(checkQueued) return; checkQueued = true;
+    requestAnimationFrame(function(){ checkQueued = false; checkWatchers(); });
+  }
+  document.querySelectorAll(".rv, [data-stagger]").forEach(function(el){
+    var doneTimer = null;
+    watch(el, function(t, on){
+      if(on){
+        t.classList.add("in");
+        clearTimeout(doneTimer);
+        doneTimer = setTimeout(function(){ t.classList.add("done"); }, 1150);
+      }else{
+        /* scrolled away — reverse the transition so it can play again */
+        clearTimeout(doneTimer);
+        t.classList.remove("in");
+        t.classList.remove("done");
+      }
+    });
+  });
+  window.addEventListener("scroll", queueCheck, {passive:true});
+  window.addEventListener("resize", queueCheck);
+  checkWatchers();
+
+  /* ---------- scroll progress bar ---------- */
+  var progress = document.getElementById("scrollProgress");
+  function updateProgress(){
+    if(!progress) return;
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", updateProgress, {passive:true});
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+
+  /* ---------- word-by-word reveal for intro headline ---------- */
+  if(!reduced){
+    document.querySelectorAll(".intro-big").forEach(function(el){
+      var nodes = Array.prototype.slice.call(el.childNodes);
+      el.innerHTML = "";
+      var idx = 0;
+      nodes.forEach(function(node){
+        var isEm = node.nodeType === 1;
+        var text = node.textContent;
+        text.split(/(\s+)/).forEach(function(part){
+          if(!part) return;
+          if(/^\s+$/.test(part)){ el.appendChild(document.createTextNode(" ")); return; }
+          var w = document.createElement("span"); w.className = "word";
+          var inner = document.createElement("span"); inner.textContent = part;
+          inner.style.transitionDelay = (idx * 0.045) + "s";
+          if(isEm){ inner.style.color = "var(--blue)"; }
+          w.appendChild(inner); el.appendChild(w); idx++;
+        });
+      });
+    });
+  }
+
+  /* ---------- smooth anchor transition (fade dip) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(){
+      if(reduced) return;
+      document.body.style.transition = "opacity .18s ease";
+      document.body.style.opacity = ".92";
+      setTimeout(function(){ document.body.style.opacity = "1"; }, 180);
+      setTimeout(function(){ document.body.style.transition = ""; }, 420);
+    });
+  });
+  /* No reveal-everything timer: below-fold blocks stay hidden until scrolling
+     brings them in, so every section animates as you reach it. Anything already
+     scrolled past is caught by checkWatchers on the next scroll frame. */
+  window.addEventListener("load", queueCheck);
+
+  /* ---------- marquee with scroll velocity ---------- */
+  var track = document.getElementById("marqueeTrack");
+  if(track){
+    var half = track.scrollWidth/2, x = 0, vel = 0, lastY = window.scrollY;
+    window.addEventListener("scroll", function(){
+      var y = window.scrollY, d = y - lastY; lastY = y;
+      vel += d * .06; if(vel > 26) vel = 26; if(vel < -26) vel = -26;
+    }, {passive:true});
+    (function loop(){
+      if(!reduced){
+        x -= (1.7 + Math.abs(vel));
+        vel *= .93;
+        if(-x >= half) x += half;
+        track.style.transform = "translate3d(" + x + "px,0,0)";
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- hero photo parallax ---------- */
+  var heroPhoto = document.getElementById("heroPhoto");
+  if(heroPhoto && !reduced){
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if(!ticking){
+        requestAnimationFrame(function(){
+          var y = window.scrollY;
+          if(y < window.innerHeight * 1.2){
+            heroPhoto.style.transform = "translateX(-50%) translateY(" + (y * .16) + "px)";
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, {passive:true});
+  }
+
+  /* ---------- menu button + overlay ---------- */
+  var menuBtn = document.getElementById("menuBtn");
+  var overlay = document.getElementById("menuOverlay");
+  window.addEventListener("scroll", function(){
+    menuBtn.classList.toggle("show", window.scrollY > window.innerHeight * .72 || overlay.classList.contains("open"));
+  }, {passive:true});
+  function setMenu(open){
+    overlay.classList.toggle("open", open);
+    menuBtn.classList.toggle("open", open);
+    menuBtn.classList.toggle("show", open || window.scrollY > window.innerHeight * .72);
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    overlay.setAttribute("aria-hidden", !open);
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  menuBtn.addEventListener("click", function(){ setMenu(!overlay.classList.contains("open")); });
+  overlay.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ setMenu(false); });
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") setMenu(false); });
+
+  /* ---------- magnetic circle buttons ---------- */
+  if(finePointer && !reduced){
+    document.querySelectorAll(".magnetic").forEach(function(el){
+      el.addEventListener("mousemove", function(e){
+        var r = el.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+        el.style.transform = "translate(" + dx*.32 + "px," + dy*.32 + "px)";
+      });
+      el.addEventListener("mouseleave", function(){
+        el.style.transition = "transform .5s cubic-bezier(.22,1,.36,1), background .35s";
+        el.style.transform = "";
+        setTimeout(function(){ el.style.transition = ""; }, 500);
+      });
+    });
+  }
+
+  /* ---------- rows: accordion + floating preview ---------- */
+  var preview = document.getElementById("preview");
+  var pvTag = document.getElementById("pvTag"), pvLine = document.getElementById("pvLine"),
+      pvStat = document.getElementById("pvStat"), pvStatNote = document.getElementById("pvStatNote");
+  var pvX = 0, pvY = 0, pvTX = 0, pvTY = 0, pvActive = false;
+  document.querySelectorAll(".row").forEach(function(row){
+    row.addEventListener("click", function(e){
+      if(e.target.closest("a")) return;
+      var wasOpen = row.classList.contains("open");
+      row.parentElement.querySelectorAll(".row.open").forEach(function(r){ r.classList.remove("open"); });
+      if(!wasOpen) row.classList.add("open");
+    });
+    if(finePointer && row.dataset.tag){
+      row.addEventListener("mouseenter", function(e){
+        pvTag.textContent = row.dataset.tag;
+        pvLine.textContent = row.dataset.line;
+        pvStat.textContent = row.dataset.stat;
+        pvStatNote.textContent = row.dataset.statNote;
+        pvTX = pvX = e.clientX; pvTY = pvY = e.clientY;
+        pvActive = true; preview.classList.add("show");
+      });
+      row.addEventListener("mousemove", function(e){ pvTX = e.clientX; pvTY = e.clientY; });
+      row.addEventListener("mouseleave", function(){ pvActive = false; preview.classList.remove("show"); });
+    }
+  });
+  (function pvLoop(){
+    if(pvActive){
+      pvX += (pvTX - pvX) * .11; pvY += (pvTY - pvY) * .11;
+      preview.style.left = Math.min(pvX + 28, window.innerWidth - preview.offsetWidth - 12) + "px";
+      preview.style.top = Math.max(pvY - 70, 12) + "px";
+    }
+    requestAnimationFrame(pvLoop);
+  })();
+
+  /* ---------- animated counters (one-shot: count up once, then stay) ---------- */
+  document.querySelectorAll(".count").forEach(function(el){
+    watch(el, function(t){
+      var target = parseFloat(t.dataset.count), dec = parseInt(t.dataset.dec || "0", 10);
+      if(reduced){ t.textContent = target.toFixed(dec); return; }
+      t.textContent = (0).toFixed(dec);
+      var t0 = null;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min((ts - t0)/1400, 1), ease = 1 - Math.pow(1-p, 3);
+        t.textContent = (target * ease).toFixed(dec);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }, true);
+  });
+  checkWatchers();
+
+  /* Fail-safe: if IntersectionObserver is unavailable, the rect check on
+     scroll still drives the reveals — and force everything currently in
+     view on right now so nothing visible stays hidden. */
+  if(!io){ checkWatchers(); }
+
+  /* ---------- scroll-triggered section background colours ---------- */
+  var pageBg = document.getElementById("pageBg");
+  if(pageBg && "IntersectionObserver" in window){
+    var bgIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting) pageBg.style.backgroundColor = en.target.getAttribute("data-bg");
+      });
+    }, {rootMargin:"-45% 0px -45% 0px", threshold:0});
+    document.querySelectorAll("[data-bg]").forEach(function(el){ bgIo.observe(el); });
+  }
+
+  /* ---------- live PKT clock ---------- */
+  var clock = document.getElementById("pktClock");
+  function tickClock(){
+    try{
+      var t = new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Karachi",hour:"numeric",minute:"2-digit"});
+      clock.textContent = t + " PKT";
+    }catch(err){ clock.textContent = ""; }
+  }
+  if(clock){ tickClock(); setInterval(tickClock, 20000); }
+})();
+</script>
+</body>
+</html>
